@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
+import path from 'path';
 
 test('file upload succeeds', async ({ page }) => {
   await page.goto('/upload');
-  const filePath = 'C:\\Users\\hp\\Downloads\\Yagyaraman_TesttEng_ManAuto_RES.pdf';
+  const filePath = path.join(__dirname, 'sample.txt');
   await page.setInputFiles('#file-upload', filePath);
   await page.click('#file-submit');
-  await expect(page.locator('#uploaded-files')).toHaveText('Yagyaraman_TesttEng_ManAuto_RES.pdf');
+  await expect(page.locator('#uploaded-files')).toHaveText('sample.txt');
 });
